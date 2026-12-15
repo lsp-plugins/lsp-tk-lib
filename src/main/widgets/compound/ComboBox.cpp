@@ -703,6 +703,11 @@ namespace lsp
 
         status_t ComboBox::on_mouse_down(const ws::event_t *e)
         {
+            if (nMBState == 0)
+            {
+                take_focus();
+                take_input_focus();
+            }
             nMBState       |= 1 << e->nCode;
             return STATUS_OK;
         }
