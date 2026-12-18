@@ -7,6 +7,7 @@
 * Some improvements related to focusing input (Contributed by Jason A. Donenfeld);
 * ComboBox and ListBox widgets now take input focus.
 * Updated build scripts.
+* Updated module versions in dependencies.
 
 === 1.0.37 ===
 * Changed widget lookup in tk::Graph to the opposite order to the drawing one.
