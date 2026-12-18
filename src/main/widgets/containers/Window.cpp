@@ -1341,6 +1341,14 @@ namespace lsp
                 ev.nType        = ws::UIE_FOCUS_IN;
                 w->handle_event(&ev);
             }
+
+            // Cleanup input focus
+            if (pWindow != NULL)
+            {
+                lsp_trace("Disable input focus");
+                pWindow->set_input_focus(false);
+            }
+
             return true;
         }
 
@@ -1362,6 +1370,11 @@ namespace lsp
                 ws::init_event(&ev);
                 ev.nType        = ws::UIE_FOCUS_OUT;
                 w->handle_event(&ev);
+            }
+            if (pWindow != NULL)
+            {
+                lsp_trace("Disable input focus");
+                pWindow->set_input_focus(false);
             }
             return true;
         }
@@ -1625,6 +1638,14 @@ namespace lsp
             if (pWindow == NULL)
                 return false;
             return pWindow->take_focus() == STATUS_OK;
+        }
+
+        bool Window::take_input_focus()
+        {
+            if (pWindow == NULL)
+                return false;
+            lsp_trace("Take input focus");
+            return pWindow->set_input_focus(true) == STATUS_OK;
         }
 
         bool Window::has_parent() const

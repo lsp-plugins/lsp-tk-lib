@@ -904,6 +904,9 @@ namespace lsp
         {
             if (nBMask == 0)
             {
+                take_focus();
+                take_input_focus();
+
                 nXFlags        &= ~(F_SUBMIT | F_CHANGED);
                 if (e->nCode == ws::MCB_LEFT)
                 {
